@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/icon_ketab_sq.png') }}">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+		<link
+			rel="stylesheet"
+			href="{{ url_for('static', filename='styles.css') }}"
+		/>
+		{% block head %}{% endblock %}
+	</head>
+	<body>
+		<div class="container">
+			<header class="nav">
+				<div class="nav-inner">
+					<a href="{{ url_for('index') }}" class="brand">
+	        	<img src="{{ url_for('static', filename='assets/icon_ketab_sq.png') }}" alt="Hudhud Logo" class="logo-img">
+						<span>HUDHUD</span>
+					</a>
+
+					<!-- hamburger -->
+					<input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-controls="primary-menu">
+					<label for="menu-toggle" class="hamburger">
+						<span></span>
+					</label>
+					<ul class="menu" id="primary-menu">
+						<li><a href="{{ url_for('index') }}">Home</a></li>
+						<li><a href="{{ url_for('find') }}">Find opportunities</a></li>
+						<li><a href="{{ url_for('submit') }}">Submit opportunities</a></li>
+						<li><a href="{{ url_for('about') }}">About</a></li>
+					</ul>
+				</div>
+	    </header>
+
+			{% block body %}{% endblock %}
+
+	</div>
+
+	<footer>
+		<div class="footer-wrapper">
+		<p>&copy; 2025-2026 The{code}questioner. Hudhud: education and training opportunities.</p>
+		<p>Code is licensed under the <a href="https://github.com/thecodequestioner/hudhud/blob/main/LICENSE" class="styled-link" target="_blank" rel="noopener noreferrer">MIT License</a>. Site content is licensed under <a href="https://github.com/thecodequestioner/hudhud/blob/main/CONTENT-LICENSE.md" class="styled-link" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Catalogue data is not covered by either license.</p>
+		<p>Initiative by <a href="https://thecodequestioner.github.io" class="styled-link" target="_blank" rel="noopener noreferrer">The{code}questioner</a></p>
+		</div>
+	</footer>
+
+	</body>
+</html>

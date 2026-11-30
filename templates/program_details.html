@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>hudhud - program info</title>
+{% endblock %}
+
+{% block body %}
+    <heading>
+        <h1>Details of the program</h1>
+    </heading>
+    <main>
+      <section class="program">
+        <h2>{{ program[1] }}</h2> <!-- Program Name -->
+        <p>About: {{ program[2] }}</p> <!-- Program Description -->
+
+        <ul>
+            <li>Level: <strong>{{ program[3] }}</strong></li>
+            <li>Type: <strong>{{ program[4] }}</strong></li>
+            <li>Theme: <strong>{{ program[5] }}</strong></li>
+            <li>Duration: <strong>{{ program[6] }} {{ program[7] }}</strong></li>
+            <li>Eligible gender: <strong>{{ program[8] }}</strong></li>
+            <li>Application starts: <strong>{{ program[9] }}</strong></li>
+            <li>Application ends: <strong>{{ program[10] | replace('T', ' ') | replace('Z', ' UTC') }}</strong></li>
+            <li>Program starts: <strong>{{ program[11] }}</strong></li>
+            <li>Program ends: <strong>{{ program[12] }}</strong></li>
+            <li>Program webpage: {% if program[13] %}<a href="{{ program[13] }}" target="_blank" rel="noopener noreferrer">{{ program[13] }}</a>{% else %}<span>Not provided</span>{% endif %}</li>
+            <li>Delivery mode: <strong>{{ program[14] }}</strong></li>
+            <li>Taught in: <strong>{{ program[15] }}</strong></li>
+            <li>Notes: <strong>{{ program[16] }}</strong></li>
+        </ul>
+      </section>
+      
+        <h2>Provider(s)</h2>
+        <div class="providers">
+            {% for provider in providers %}
+                <div class="provider">
+                    <h3>{{ provider[1] }}</h3> <!-- Provider Name -->
+                    <p>About: <strong>{{ provider[2] }}</strong></p> <!-- Provider Description -->
+                    <p>Type: <strong>{{ provider[3] }}</strong></p> <!-- Provider Type -->
+                    <p>Location: <strong>{{ provider[4] }}, {{ provider[5] }}</strong></p> <!-- City, Country -->
+                    <p>Notes: <strong>{{ provider[7] }}</strong></p> <!-- Additional Notes -->
+                    {% if provider[6] %}<a href="{{ provider[6] }}" target="_blank" rel="noopener noreferrer">Provider Website</a>{% else %}<span>Provider website not provided</span>{% endif %} <!-- Provider URL -->
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+{% endblock %}

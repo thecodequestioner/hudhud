@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>hudhud - find programs</title>
+{% endblock %}
+
+
+{% block body %}
+    <heading>
+        <h1>Find opportunities that suit you!</h1>
+    </heading>
+    <main>
+        <p>Choose one or more filters below, then select Search.</p>
+
+        <!-- Search and Filter Form -->
+        <form method="GET" action="{{ url_for('find') }}">
+            <h2>Customize your search</h2>
+            <label for="gender">Gender:</label>
+            <select name="gender" id="gender">
+                <option value="" {% if gender == "" %}selected{% endif %}>Any gender</option>
+                <option value="male" {% if gender == "male" %}selected{% endif %}>Male</option>
+                <option value="female" {% if gender == "female" %}selected{% endif %}>Female</option>
+                <option value="any" {% if gender == "any" %}selected{% endif %}>Any</option>
+            </select>
+
+            <label for="level">Level:</label>
+            <select name="level" id="level">
+                <option value="" {% if level == "" %}selected{% endif %}>Any level</option>
+                <option value="secondary school" {% if level == "secondary school" %}selected{% endif %}>Secondary School</option>
+                <option value="pre-university" {% if level == "pre-university" %}selected{% endif %}>Pre-University</option>
+                <option value="bachelor's degree" {% if level == "bachelor's degree" %}selected{% endif %}>Bachelor's Degree</option>
+                <option value="master's degree" {% if level == "master's degree" %}selected{% endif %}>Master's Degree</option>
+                <option value="phd" {% if level == "phd" %}selected{% endif %}>PhD</option>
+                <option value="language proficiency" {% if level == "language proficiency" %}selected{% endif %}>Language Proficiency</option>
+            </select>
+
+            <label for="language">Language:</label>
+            <select name="language" id="language">
+                <option value="" {% if language == "" %}selected{% endif %}>Any language</option>
+                <option value="English"  {% if language == "English" %}selected{% endif %}>English</option>
+                <option value="Dari" {% if language == "Dari" %}selected{% endif %}>Dari (Persian)</option>
+                <option value="Pashto" {% if language == "Pashto" %}selected{% endif %}>Pashto</option>
+            </select>
+
+            <button type="submit" class="search-button">Search</button>
+        </form>
+
+        <h2>Results</h2>
+        {% if combined|length > 0 %}
+            <div class="program-list">
+                {% for row in combined %}
+                    <div class="program-card">
+                        <h3>
+                            <a href="{{ url_for('program_details', p_id=row['program_id']) }}" target="_blank" rel="noopener noreferrer">
+                                {{ row['program'] }}
+                            </a>
+                        </h3>
+
+                        {% set languages = row['taught in'].split(';') | map('trim') | list %}
+                        <p>A {{ row['type'] }} (level: {{ row['level'] }}): {{ row['about program'] }}</p>
+                        <p>Taught in {{ languages | join(', ') }} &mdash; provided by {{ row['provider'] }}.</p>
+                        <a href="{{ url_for('program_details', p_id=row['program_id']) }}" target="_blank" rel="noopener noreferrer">View Details</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No programs match these filters. Try changing one or more filters.</p>
+        {% endif %}
+    </main>
+{% endblock %}

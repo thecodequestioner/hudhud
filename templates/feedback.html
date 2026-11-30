@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>hudhud - feedback</title>
+{% endblock %}
+
+{% block body %}
+    <heading>
+        <h1>Get in touch: help us improve this project</h1>
+    </heading>
+    <main>
+        <p>Tell us about a problem with the website, suggest an improvement, get involved, or simply share a thought. Fill in the form below and send it to us.</p>
+
+        <section class="privacy-notice" aria-labelledby="feedback-privacy-title">
+            <h2 id="feedback-privacy-title">How we handle your feedback</h2>
+            <p>Name and email are optional. We use your feedback to understand problems and improve Hudhud. If you leave your contact details, an authorized maintainer may contact you about your message. Feedback is stored in a private Drive file that only authorized Hudhud maintainers can open. We keep it until the issue is resolved, then delete it within 30 days. Please do not include sensitive personal information.</p>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                  <div class="alert alert-{{ category }}" role="status">
+                      {% for category, message in messages %}
+                          <p>{{ message }}</p>
+                      {% endfor %}
+                  </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="feedback-form">
+            <input type="hidden" name="submission_key" value="{{ submission_key }}">
+            <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+            <h2>Feedback form</h2>
+            <label for="fb_user">Your name (optional):</label>
+            <input id="fb_user" type="text" name="fb_user" maxlength="120" placeholder="How would you like to be called?">
+
+            <label for="fb_email">Your email address (optional):</label>
+            <input id="fb_email" type="email" name="fb_email" maxlength="254" placeholder="Which email should we use to reach you?">
+
+            <label for="fb_message">Your message: <span class="required">*</span></label>
+            <textarea id="fb_message" name="fb_message" maxlength="5000" placeholder="What would you like to share with us?" required></textarea>
+
+            <p class="footnote">* Mandatory fields</p>
+
+            <button type="submit">Send feedback</button>
+        </form>
+
+    </main>
+{% endblock %}

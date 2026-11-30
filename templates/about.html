@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>hudhud - about</title>
+{% endblock %}
+
+{% block body %}
+    <heading>
+        <img src="{{ url_for('static', filename='assets/logo_ketab.png') }}" alt="Hudhud Logo" style="width: 150px;">
+        <h1>A resource on education and training opportunities</h1>
+    </heading>
+    <main>
+        <section>
+            <p>
+                The term <strong>hudhud</strong> (Persian) refers to hoopoe, a colorful bird, seen as a symbol of virtue in Persia. In the famous Persian book of poems <a href="https://en.wikipedia.org/wiki/The_Conference_of_the_Birds" class="styled-link" target="_blank" rel="noopener noreferrer">The Conference of the Birds</a> (<em>Mantiq ut-Tayr</em> by <a href="https://en.wikipedia.org/wiki/Attar_of_Nishapur" class="styled-link" target="_blank" rel="noopener noreferrer">Attar</a>), <strong>hudhud</strong> leads the birds in an enlightening journey towards self-discovery and wisdom.
+            </p>
+            <p>
+                The project <strong>hudhud</strong> aims to accompany youth from Afghanistan on their educational journey by providing reliable information on affordable education and training opportunities.
+            </p>
+            <p>
+                The <a href="{{ url_for('find') }}" class="styled-link" target="_blank" rel="noopener noreferrer">online database</a> provides prospective students with an easy-to-use interface to find the programs that suit their educational goals.
+            </p>
+        </section>
+
+        <section>
+            <h2>Ways to contribute</h2>
+            <p>Thank you for your interest in contributing to the project. There are several ways to help:</p>
+
+            <h3>Suggest new, relevant opportunities and programs</h3>
+            <p>Help us grow the database by submitting new programs. Use the <a href="{{ url_for('submit') }}" class="styled-link" target="_blank" rel="noopener noreferrer">submission form</a> to share the program details. We review each submission before we publish it.</p>
+
+            <h3>Collaborate and enhance the project on GitHub</h3>
+            <p>If you have coding skills, you can help improve the project on GitHub. You can report issues or submit pull requests (PRs). Visit the project's <a href="https://github.com/thecodequestioner/hudhud" class="styled-link" target="_blank" rel="noopener noreferrer">GitHub repository</a> to get started and join our community of contributors.</p>
+
+            <h3>Give general feedback and report errors</h3>
+            <p>Your feedback helps us improve the project. If you find an error or have an idea, please tell us through our <a href="{{ url_for('feedback') }}" class="styled-link" target="_blank" rel="noopener noreferrer">feedback form</a>.</p>
+
+        </section>
+
+        <section>
+            <h2>Reuse of this content</h2>
+            <p>
+                The text on this website is licensed under <a href="https://github.com/thecodequestioner/hudhud/blob/main/CONTENT-LICENSE.md" class="styled-link" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, so you can reuse it if you give credit. For example: "Hudhud by The{code}questioner, licensed under CC BY 4.0." Program and provider details are shared for information only and are not covered by this license. Please check them with the provider before you rely on them.
+            </p>
+        </section>
+    </main>
+{% endblock %}

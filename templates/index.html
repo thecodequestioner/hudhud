@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>hudhud - home</title>
+{% endblock %}
+
+{% block body %}
+
+<main class="home">
+    <heading>
+        <h1>Discover the next step in your learning journey</h1>
+    </heading>
+
+    <!-- Central Navigation Section -->
+    <section class="central-navigation">
+        <p>Where would you like to start?</p>
+        <div class="action-buttons">
+            <a href="{{ url_for('find') }}" class="btn">Find opportunities</a>
+            <a href="{{ url_for('submit') }}" class="btn">Submit opportunities</a>
+        </div>
+    </section>
+
+    <!-- <h1>Study and Training Programs currently Open</h1>
+    <p>A list of open programs is provided below (if any).</p>
+    {% if data|length > 0 %}
+    <ul class="list_open_programs">
+        {% for row in data %}
+        <li>
+            <strong>{{ row['program'] }}</strong>: {{ row['about program'] }} offered by <strong>{{ row['provider'] }}</strong>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="warning-message" role="alert">
+      There are currently no open programs in our database. Please visit this webpage later.
+    </div>
+    {% endif %} -->
+</main>
+
+{% endblock %}

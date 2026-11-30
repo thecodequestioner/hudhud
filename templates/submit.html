@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>hudhud - submit programs</title>
+{% endblock %}
+
+{% block body %}
+    <heading>
+        <h1>Submit a new study or training opportunity</h1>
+    </heading>
+    <main>
+        <p>Submit only programs that are open now or opening soon, and that are relevant to young people in Afghanistan. Before you submit, check that the program is not already listed on <a href="{{ url_for('find') }}" class="styled-link" target="_blank" rel="noopener noreferrer">hudhud</a>.</p>
+
+        <div class="warning-message" role="alert">
+            Information you submit will be published in the hudhud database. Only submit programs that are publicly known, or where the provider has agreed to the listing.
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert alert-{{ category }}" role="status">
+                    {% for category, message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="program-form">
+            <input type="hidden" name="submission_key" value="{{ submission_key }}">
+            <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+            <h2>Program information</h2>
+            <label for="pm_name">Program name: <span class="required">*</span></label>
+            <input id="pm_name" type="text" name="pm_name" maxlength="200" required>
+
+            <label for="pm_description">Program description: <span class="required">*</span></label>
+            <textarea id="pm_description" name="pm_description" maxlength="5000" required></textarea>
+
+            <label for="level">Level: <span class="required">*</span></label>
+            <select id="level" name="level" required>
+                <option value="" disabled selected>Select program level</option>
+                <option value="secondary school">Secondary School</option>
+                <option value="pre-university">Pre-University</option>
+                <option value="bachelor's degree">Bachelor's Degree</option>
+                <option value="master's degree">Master's Degree</option>
+                <option value="phd">PhD</option>
+                <option value="language proficiency">Language Proficiency</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="pm_type">Program type: <span class="required">*</span></label>
+            <select id="pm_type" name="pm_type" required>
+                <option value="" disabled selected>Select program type</option>
+                <option value="secondary school program">Secondary School Program</option>
+                <option value="university preparation program">University Preparation Program</option>
+                <option value="university degree">University Degree</option>
+                <option value="language proficiency test">Language Proficiency Test</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="theme">Theme:</label>
+            <input id="theme" type="text" name="theme" maxlength="200">
+
+            <label for="duration">Duration:</label>
+            <input id="duration" type="number" name="duration" min="0" max="10000" step="1">
+
+            <label for="duration_type">Duration type:</label>
+            <select id="duration_type" name="duration_type">
+                <option value="" disabled selected>Select duration type</option>
+                <option value="hours">Hour(s)</option>
+                <option value="days">Day(s)</option>
+                <option value="weeks">Week(s)</option>
+                <option value="months">Month(s)</option>
+                <option value="years">Year(s)</option>
+            </select>
+
+            <label for="eligible_gender">Eligible gender:</label>
+            <select id="eligible_gender" name="eligible_gender">
+                <option value="" disabled selected>Select eligible gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="any">Any</option>
+            </select>
+
+            <label for="app_start_date">Application start date:</label>
+            <input id="app_start_date" type="date" name="app_start_date">
+
+            <label for="app_end_local">Application end date and time (your local time): <span class="required">*</span></label>
+            <input id="app_end_local" type="datetime-local" required>
+            <input id="app_end_date" type="hidden" name="app_end_date">
+            <p class="footnote">The deadline is converted to UTC when you submit.</p>
+
+            <label for="start_date">Program start date:</label>
+            <input id="start_date" type="date" name="start_date">
+
+            <label for="end_date">Program end date:</label>
+            <input id="end_date" type="date" name="end_date">
+
+            <label for="pm_url">Program URL:</label>
+            <input id="pm_url" type="url" name="pm_url">
+
+            <label for="delivery">Delivery method:</label>
+            <select id="delivery" name="delivery">
+                <option value="" disabled selected>Select delivery method</option>
+                <option value="on-campus">On-Campus</option>
+                <option value="online">Online</option>
+                <option value="blended">Blended</option>
+            </select>
+
+            <label for="instruction_medium">Instruction medium:</label>
+            <input id="instruction_medium" type="text" name="instruction_medium" maxlength="100">
+
+            <label for="pm_note">Program notes:</label>
+            <textarea id="pm_note" name="pm_note" maxlength="3000"></textarea>
+
+            <h2>Provider information</h2>
+            <p>Details of the main provider:</p>
+            <label for="pr_name">Provider name: <span class="required">*</span></label>
+            <input id="pr_name" type="text" name="pr_name" maxlength="200" required>
+
+            <label for="pr_description">Provider description:</label>
+            <textarea id="pr_description" name="pr_description" maxlength="3000"></textarea>
+
+            <label for="pr_type">Provider type: <span class="required">*</span></label>
+            <select id="pr_type" name="pr_type" required>
+                <option value="" disabled selected>Select type of provider</option>
+                <option value="Secondary School">Secondary School</option>
+                <option value="University">University</option>
+                <option value="Non-Profit Institution">Non-Profit Institution</option>
+                <option value="State">State/Government</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="city">City:</label>
+            <input id="city" type="text" name="city" maxlength="120">
+
+            <label for="country">Country:</label>
+            <input id="country" type="text" name="country" maxlength="120">
+
+            <label for="pr_url">Provider URL:</label>
+            <input id="pr_url" type="url" name="pr_url">
+
+            <label for="pr_note">Additional notes:</label>
+            <textarea id="pr_note" name="pr_note" maxlength="2000"></textarea>
+
+            <p class="footnote">* Mandatory fields</p>
+
+            <button type="submit">Submit program</button>
+        </form>
+
+    </main>
+
+    <script>
+    (function () {
+      var local = document.getElementById('app_end_local');
+      var utc = document.getElementById('app_end_date');
+      function syncDeadline() {
+        var d = new Date(local.value);
+        utc.value = local.value && !isNaN(d) ? d.toISOString().replace(/\.\d{3}Z$/, 'Z') : '';
+      }
+      local.addEventListener('change', syncDeadline);
+      local.form.addEventListener('submit', syncDeadline);
+    })();
+    </script>
+
+{% endblock %}

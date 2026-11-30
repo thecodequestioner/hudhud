@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>hudhud - program not found</title>
+{% endblock %}
+
+{% block body %}
+    <heading>
+        <h1>Program not found</h1>
+    </heading>
+    <main>
+        <p>This program may have been removed or the link may be invalid.</p>
+        <a href="{{ url_for('find') }}" class="btn">Find opportunities</a>
+    </main>
+{% endblock %}
